@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jehad Majed | Electrical Engineer · Power, Embedded, IoT</title>
+<meta name="description" content="Jehad Majed, Electrical Engineer: power and energy, embedded systems, communications and networks, IoT and digital twins.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jehad Majed | Electrical Engineer">
+<meta property="og:description" content="Power, embedded systems, communications and IoT. R&amp;D experience with CHINT Ajlan and TJL.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://jehadmajed.github.io/">
+<meta property="og:image" content="https://jehadmajed.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:image" content="https://jehadmajed.github.io/assets/og.jpg">
+<link rel="canonical" href="https://jehadmajed.github.io/">
+<meta name="author" content="Jehad Majed">
+<meta name="keywords" content="Jehad Majed, electrical engineer, Saudi Arabia, smart meter, microgrid, PV battery, ESP32, Modbus, MQTT, digital twin, IoT, PCB design, antenna, CST Studio">
+<meta name="theme-color" content="#06302a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306302a'/%3E%3Cpath d='M36 6 16 36h14l-4 22 22-32H34z' fill='%23c8f169'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jehad Majed","jobTitle":"Electrical Engineer","url":"https://jehadmajed.github.io/","image":"https://jehadmajed.github.io/assets/profile.webp","alumniOf":"Prince Sattam bin Abdulaziz University","address":{"@type":"PostalAddress","addressCountry":"SA"},"sameAs":["https://www.linkedin.com/in/jehad-b-9b223021b","https://github.com/JehadMajed"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident and modern: a young engineer's own site, motion with a purpose
+   IDEA   current flowing through a circuit: live current in the hero, one control-room style showcase that plays the work like a monitor wall
+   PICTURE his portrait in the hero; one large showcase stage holding every project photo, driven by tabs, thumbnails, autoplay, swipe and keys
+   COLOUR deep energy green #06302a to #0b4f43 (his LinkedIn banner), lime #c8f169 spark, white and mint pages, near-black ink
+   TYPE   Plus Jakarta Sans, 800 display, 400-600 text
+   LAYOUT sticky nav; hero text left, portrait right; stats card over the hero edge; showcase stage left with live details right; timeline; skills; honours; contact band. Phones stack: tabs, stage, details */
+:root{color-scheme:light;--g9:#06302a;--g7:#0b4f43;--g5:#13836c;--lime:#c8f169;--mint:#eef7f3;--ink:#0e1a17;--body:#3d4b47;--mute:#6c7a76;--line:#e2ebe7;--bg:#fff;--r:18px;--sh:0 1px 2px rgba(6,48,42,.06),0 14px 36px -14px rgba(6,48,42,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--g5);outline-offset:3px;border-radius:8px}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--g5),var(--lime));z-index:60}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:#fff;display:flex;align-items:center;gap:10px;transition:color .3s}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--g9);display:grid;place-items:center;font-style:normal;font-size:14px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:rgba(255,255,255,.86);transition:background .2s,color .3s}
+.nav ul a:hover{background:rgba(255,255,255,.12)}
+.nr{display:flex;align-items:center;gap:8px}
+.lang{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:700 14px "IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;transition:background .2s,color .3s,border-color .3s}
+.lang:hover{background:rgba(255,255,255,.12)}
+.nav.solid .lang{border-color:var(--line);color:var(--ink)}
+.nav.solid .lang:hover{background:var(--mint)}
+.nav .cta{padding:10px 18px;border-radius:999px;background:var(--lime);color:var(--g9);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.nav.solid{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.solid .logo,.nav.solid ul a{color:var(--ink)}
+.nav.solid ul a:hover{background:var(--mint)}
+.nav.solid .cta{background:var(--g7);color:#fff}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(110% 90% at 85% 5%,#14806a 0%,transparent 55%),linear-gradient(140deg,var(--g9) 0%,var(--g7) 100%);color:#fff;overflow:hidden;padding:clamp(120px,14vw,170px) 0 clamp(124px,12vw,156px)}
+#cur{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hi{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:500;backdrop-filter:blur(6px)}
+.hi b{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,241,105,.7)}70%{box-shadow:0 0 0 10px rgba(200,241,105,0)}100%{box-shadow:0 0 0 0 rgba(200,241,105,0)}}
+.hero h1{font-size:clamp(50px,7.6vw,96px);font-weight:800;margin:22px 0 0}
+.hero h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(40%)}}
+.type{font-size:clamp(20px,2.3vw,28px);font-weight:600;margin:18px 0 0;min-height:1.5em;color:rgba(255,255,255,.92)}
+.type span{color:var(--lime)}
+.type span::after{content:"";display:inline-block;width:2px;height:1em;background:var(--lime);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:18px;max-width:54ch;color:rgba(255,255,255,.8);margin:18px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .2s}
+.btn.l{background:var(--lime);color:var(--g9);box-shadow:0 12px 30px -10px rgba(200,241,105,.7)}
+.btn.o{border-color:rgba(255,255,255,.4);color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+.me{position:relative;justify-self:center;width:min(100%,420px);perspective:900px}
+.me .ph{border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);aspect-ratio:1/1.08;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) rotate(2deg);transition:transform .4s ease-out}
+.me .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.me::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1.5px solid rgba(200,241,105,.5);border-radius:36px;transform:rotate(-3deg)}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);padding:10px 16px 10px 10px;border-radius:16px;box-shadow:var(--sh);font-size:14px;line-height:1.3;animation:float 6s ease-in-out infinite;white-space:nowrap}
+.chip i{width:36px;height:36px;border-radius:11px;background:var(--mint);color:var(--g7);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;flex:none}
+.chip b{display:block;font-size:15px}
+.chip small{color:var(--mute);font-size:13px}
+.c1{left:-12%;top:12%}
+.c2{right:-8%;top:54%;animation-delay:-2s}
+.c3{left:-4%;bottom:-6%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* stats */
+.stats{position:relative;z-index:2;margin-top:-72px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:24px;box-shadow:var(--sh);border:1px solid var(--line)}
+.sgrid div{padding:26px 28px;border-left:1px solid var(--line)}
+.sgrid div:first-child{border-left:0}
+.sgrid b{display:block;font-size:clamp(32px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;color:var(--g7);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sgrid span{color:var(--mute);font-size:15px}
+
+/* sections */
+.sec{padding-block:clamp(72px,9vw,120px)}
+.sec.alt{background:var(--mint)}
+.head{margin-bottom:clamp(28px,4vw,44px)}
+.head h2{font-size:clamp(34px,4.4vw,54px);font-weight:800}
+.head p{margin:12px 0 0;color:var(--body);max-width:56ch;font-size:17px}
+.kick{display:inline-block;color:var(--g5);font-weight:700;font-size:15px;margin-bottom:12px}
+
+/* showcase */
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--body);position:relative;overflow:hidden;transition:border-color .25s,color .25s,background .25s}
+.tab i{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--g7);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;transition:background .25s,color .25s}
+.tab:hover{border-color:var(--g5);color:var(--g7)}
+.tab[aria-selected=true]{background:var(--g9);border-color:var(--g9);color:#fff}
+.tab[aria-selected=true] i{background:var(--lime);color:var(--g9)}
+.show{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stage{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:#08201c;box-shadow:0 30px 60px -28px rgba(6,48,42,.55);touch-action:pan-y;user-select:none}
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.sl.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.sl .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.2) brightness(.55)}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:22px 22px 120px}
+.sl img.cv{object-fit:cover;padding:0}
+.sl.on img{animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+.sl svg{position:absolute;left:0;right:0;top:48px;width:100%;height:calc(100% - 190px)}
+.shade{position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(4,20,17,.92));pointer-events:none}
+.badge{position:absolute;left:16px;top:16px;display:flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:700;color:var(--g9);backdrop-filter:blur(8px)}
+.badge i{background:var(--g9);color:var(--lime);border-radius:999px;padding:2px 9px;font-style:normal}
+.ctr{position:absolute;right:16px;top:16px;padding:6px 12px;border-radius:999px;background:rgba(4,20,17,.6);color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px)}
+.bot{position:absolute;left:0;right:0;bottom:0;padding:0 16px 16px;color:#fff;display:grid;gap:12px}
+.capt{font-size:15px;font-weight:500;min-height:1.6em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.ctl{display:flex;align-items:center;gap:10px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.thumbs::-webkit-scrollbar{display:none}
+.th{flex:none;width:64px;height:46px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.55;padding:0;background:#0b1513;transition:opacity .25s,border-color .25s,transform .25s}
+.th img{width:100%;height:100%;object-fit:cover}
+.th:hover{opacity:.9;transform:translateY(-2px)}
+.th.on{opacity:1;border-color:var(--lime)}
+.cb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);transition:background .2s}
+.cb:hover{background:rgba(255,255,255,.28)}
+.cb svg{width:18px;height:18px}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--lime)}
+.info{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,32px);box-shadow:var(--sh)}
+.info.swap>*{animation:in .55s cubic-bezier(.2,.8,.2,1) both}
+.info.swap>*:nth-child(2){animation-delay:.05s}.info.swap>*:nth-child(3){animation-delay:.1s}.info.swap>*:nth-child(4){animation-delay:.15s}.info.swap>*:nth-child(5){animation-delay:.2s}.info.swap>*:nth-child(6){animation-delay:.25s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.info .cat{font-size:13px;font-weight:700;color:var(--g5)}
+.info h3{font-size:clamp(24px,2.5vw,30px);font-weight:800;margin-top:6px}
+.info .when{color:var(--mute);font-size:14px;margin:6px 0 0}
+.info p{color:var(--body);margin:14px 0 0;font-size:15.5px}
+.info .pr b,.info .out b{color:var(--ink)}
+.info .lnk{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 20px;border-radius:999px;background:var(--g9);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none}
+.info .lnk:hover{background:var(--g7)}
+.info .out{margin-top:18px;padding:12px 16px;background:var(--mint);border-inline-start:4px solid var(--g5);border-radius:10px;color:var(--ink);font-weight:500}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.kv div{background:var(--mint);border-radius:14px;padding:12px 14px}
+.kv b{display:block;font-size:18px;font-weight:800;color:var(--g7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv span{font-size:13px;color:var(--mute)}
+.info ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.info li{position:relative;padding-left:24px;color:var(--body);font-size:15px}
+.info li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--lime);box-shadow:inset 0 0 0 2px var(--g5)}
+.bal{margin-top:16px;display:grid;gap:6px}
+.bal .row{display:grid;grid-template-columns:6.8em minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:13.5px}
+.bal .tr{height:8px;border-radius:99px;background:#dcebe5;overflow:hidden}
+.bal .tr i{display:block;height:100%;border-radius:99px;background:var(--g5);transform-origin:0 50%;animation:grow 1s .3s cubic-bezier(.2,.8,.2,1) both}
+.bal .row:nth-child(3) .tr i{background:var(--g9)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bal .num{text-align:right;font-weight:700;white-space:nowrap}
+
+/* project stages */
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:none}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;align-items:start;font-size:14.5px;color:var(--body)}
+.steps i{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--g9);color:var(--lime);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.steps b{color:var(--ink);font-size:15px}
+.steps span{line-height:1.5}
+.info .steps li{padding:0}
+.info .steps li::before{display:none}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:24px;padding-left:40px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:#d5e6df}
+.tl .fill{position:absolute;left:11px;top:8px;width:2px;height:0;background:linear-gradient(var(--g5),var(--lime));transition:height 1.6s cubic-bezier(.2,.7,.2,1)}
+.tl.in .fill{height:calc(100% - 16px)}
+.job{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;transition:box-shadow .3s,transform .3s}
+.job:hover{box-shadow:var(--sh);transform:translateX(6px)}
+.job::before{content:"";position:absolute;left:-36px;top:28px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--g5)}
+.job h3{font-size:20px;font-weight:700}
+.job .org{font-weight:600;color:var(--g7)}
+.job .dt{grid-row:1/3;grid-column:2;align-self:start;font-size:14px;font-weight:600;color:var(--g7);background:var(--mint);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.job ul{grid-column:1/-1;margin:10px 0 0;padding-left:1.1em;color:var(--body);font-size:15px}
+.job li{margin:4px 0}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.skc{background:#fff;border-radius:var(--r);padding:24px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.skc:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.skc i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--g7);color:var(--lime);font-style:normal;margin-bottom:16px}
+.skc i svg{width:22px;height:22px}
+.skc h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.skc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skc li{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--mint)}
+
+/* honours */
+.hon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.hc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .3s,box-shadow .3s}
+.hc:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.hc .y{font-size:13px;font-weight:700;color:var(--g5)}
+.hc h3{font-size:17px;font-weight:700;margin:8px 0 6px}
+.hc p{margin:0;color:var(--mute);font-size:14px}
+.hc.gold{background:linear-gradient(150deg,var(--g9),var(--g5));color:#fff;border:0}
+.hc.gold .y{color:var(--lime)}.hc.gold p{color:rgba(255,255,255,.8)}
+
+/* contact */
+.contact{background:radial-gradient(80% 120% at 100% 0%,#14806a,transparent 60%),linear-gradient(140deg,var(--g9),var(--g7));color:#fff;border-radius:32px;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+.contact p{color:rgba(255,255,255,.8);font-size:17px;margin:16px 0 0;max-width:46ch}
+.cl{display:grid;gap:12px}
+.ci{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;text-decoration:none;transition:background .2s,transform .2s}
+.ci:hover{background:rgba(255,255,255,.14);transform:translateX(4px)}
+.ci i{width:42px;height:42px;border-radius:12px;background:var(--lime);color:var(--g9);display:grid;place-items:center;flex:none}
+.ci i svg{width:20px;height:20px}
+.ci small{display:block;color:rgba(255,255,255,.65);font-size:13px}
+.ci b{font-weight:600;overflow-wrap:anywhere}
+.ci button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:38px}
+footer{padding:32px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1020px){.sk,.hon{grid-template-columns:repeat(2,minmax(0,1fr))}.nav ul{display:none}.show{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){
+.hgrid,.contact{grid-template-columns:minmax(0,1fr)}
+.me{width:min(78%,340px);margin-top:12px}
+.c1{left:-14%}.c2{right:-14%}
+.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sgrid div:nth-child(3){border-left:0}
+.sgrid div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+.sk,.hon{grid-template-columns:minmax(0,1fr)}
+.sgrid div{padding:18px}
+.chip{font-size:13px;padding:8px 12px 8px 8px}.chip i{width:30px;height:30px}
+.c1{left:-8%;top:4%}.c2{right:-8%}.c3{display:none}
+.stage{aspect-ratio:4/5}
+.sl img{padding:14px 14px 130px}
+.th{width:52px;height:40px}
+.job{grid-template-columns:minmax(0,1fr)}.job .dt{grid-row:auto;grid-column:auto;justify-self:start;margin:6px 0 4px}
+.tl{padding-left:30px}.tl::before,.tl .fill{left:6px}.job::before{left:-31px}
+.ci button{display:none}
+}
+
+/* arabic, right to left */
+[dir=rtl] .sgrid b,[dir=rtl] .kv b{direction:ltr;text-align:right}
+[dir=rtl] .bal .num{direction:ltr}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] h4{letter-spacing:0;line-height:1.35}
+[dir=rtl] .hero h1{line-height:1.2}
+[dir=rtl] .chip{padding:10px 10px 10px 16px}
+[dir=rtl] .hi{padding:7px 10px 7px 14px}
+[dir=rtl] .tab{padding:0 8px 0 18px}
+[dir=rtl] .badge{left:auto;right:16px;padding:6px 6px 6px 12px}
+[dir=rtl] .ctr{right:auto;left:16px}
+[dir=rtl] #prev svg,[dir=rtl] #next svg,[dir=rtl] .btn svg{transform:scaleX(-1)}
+[dir=rtl] .bar,[dir=rtl] .prog,[dir=rtl] .bal .tr i{transform-origin:100% 50%}
+[dir=rtl] .sgrid div{border-left:0;border-right:1px solid var(--line)}
+[dir=rtl] .sgrid div:first-child{border-right:0}
+[dir=rtl] .info li{padding-left:0;padding-right:24px}
+[dir=rtl] .info li::before{left:auto;right:2px}
+[dir=rtl] .bal .num{text-align:left}
+[dir=rtl] .tl{padding-left:0;padding-right:40px}
+[dir=rtl] .tl::before,[dir=rtl] .tl .fill{left:auto;right:11px}
+[dir=rtl] .job::before{left:auto;right:-36px}
+[dir=rtl] .job:hover{transform:translateX(-6px)}
+[dir=rtl] .job ul{padding-left:0;padding-right:1.1em}
+[dir=rtl] .ci:hover{transform:translateX(-4px)}
+@media(max-width:820px){[dir=rtl] .sgrid div:nth-child(3){border-right:0}}
+@media(max-width:600px){[dir=rtl] .tl{padding-right:30px}[dir=rtl] .tl::before,[dir=rtl] .tl .fill{right:6px}[dir=rtl] .job::before{right:-31px}}
+@media(max-width:420px){.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>JM</i><span data-i="nm">Jehad Majed</span></a>
+    <ul>
+      <li><a href="#work" data-i="n1">Work</a></li>
+      <li><a href="#experience" data-i="n2">Experience</a></li>
+      <li><a href="#skills" data-i="n3">Skills</a></li>
+      <li><a href="#honours" data-i="n4">Honours</a></li>
+    </ul>
+    <div class="nr"><button type="button" class="lang" id="lang" lang="ar" aria-label="عرض الصفحة بالعربية">عربي</button><a class="cta" href="#contact" data-i="n5">Get in touch</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="cur" aria-hidden="true"></canvas>
+  <div class="wrap hgrid">
+    <div>
+      <span class="hi"><b></b><span data-i="hi">Open to engineering roles</span></span>
+      <h1 data-i="h1"><span>Jehad</span> <span>Majed</span></h1>
+      <p class="type"><span data-i="ty">Electrical Engineer:</span> <span id="typed">power, embedded systems, IoT and communications</span></p>
+      <p class="lede" data-i="lede">I design and build electrical systems end to end: sizing and single-line diagrams, PCBs and firmware, then the live data and digital twins on top. R&amp;D experience at CHINT Ajlan and TJL, and a research assistantship on a 25-node smart-metering network.</p>
+      <div class="btns">
+        <a class="btn l mag" href="#work"><span data-i="b1">See my work</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn o mag" href="assets/Jehad_Majed_CV.pdf" download><span data-i="bcv">Download CV</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></a>
+        <a class="btn o mag" href="https://www.linkedin.com/in/jehad-b-9b223021b" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="me" id="me">
+      <div class="ph"><img src="assets/profile.webp" alt="Portrait of Jehad Majed"></div>
+      <div class="chip c1"><i>GPA</i><span><b>4.46 / 5</b><small data-i="c1">B.Sc. Electrical Eng.</small></span></div>
+      <div class="chip c2"><i>R&amp;D</i><span><b>CHINT · TJL</b><small data-i="c2">Industry R&amp;D</small></span></div>
+      <div class="chip c3"><i>3rd</i><span><b data-i="c3">Sustainability award</b><small data-i="c3s">PSAU, 2025</small></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap stats">
+  <div class="sgrid rv">
+    <div><b data-to="25">25</b><span data-i="s1">DAQ nodes deployed for smart-meter research</span></div>
+    <div><b data-to="1" data-suf=" Hz">1 Hz</b><span data-i="s2">Appliance dataset, logged unattended</span></div>
+    <div><b data-to="3" data-suf=" s">3 s</b><span data-i="s3">Or less: real line to its digital twin</span></div>
+    <div><b data-to="12.5" data-dec="1" data-suf=" M">12.5 M</b><span data-i="s4">Real readings logged by the lamps twin</span></div>
+  </div>
+</div>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick" data-i="k1">Selected work</span>
+      <h2 data-i="h2w">Six projects, each with a result</h2>
+      <p data-i="pw">Each one shows the problem, what I built and with which tools, and what it achieved.</p>
+    </div>
+    <div class="tabs rv" id="tabs" role="tablist" aria-label="Projects"></div>
+    <div class="show rv">
+      <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Project photos">
+        <div id="slides"></div>
+        <div class="shade"></div>
+        <span class="badge" id="badge"></span>
+        <span class="ctr" id="ctr"></span>
+        <div class="bot">
+          <div class="capt" id="capt" aria-live="polite"></div>
+          <div class="ctl">
+            <button type="button" class="cb" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="thumbs" id="thumbs"></div>
+            <button type="button" class="cb" id="play" aria-label="Pause slideshow"></button>
+            <button type="button" class="cb" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <span class="bar" id="bar"></span>
+      </div>
+      <article class="info" id="info" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="experience">
+  <div class="wrap">
+    <div class="head rv"><span class="kick" data-i="k2">Where I have worked</span><h2 data-i="h2e">Experience</h2></div>
+    <div class="tl" id="tl">
+      <span class="fill"></span>
+      <article class="job rv" data-i="j1">
+        <h3>R&amp;D Trainee, Digital Twin</h3><span class="dt">Jul – Sep 2026</span>
+        <span class="org">TJL · Remote</span>
+        <ul>
+          <li>Built a 70 cm miniature production line from a factory concept modelled in Blender.</li>
+          <li>Developed its digital twin, mirroring the line in under 3 seconds for monitoring, control and simulation.</li>
+          <li>Connected temperature, speed and proximity sensors, a camera and a smart meter through a Raspberry Pi over MQTT.</li>
+        </ul>
+      </article>
+      <article class="job rv" data-i="j2">
+        <h3>R&amp;D Trainee, LV Products</h3><span class="dt">Jun – Aug 2026</span>
+        <span class="org">CHINT Ajlan &amp; Brothers Electrical Co.</span>
+        <ul>
+          <li>Designed and laid out a 4-layer ESP32 controller board with an RS-485 (Modbus) interface, OLED, USB-to-UART and a regulated 3.3 V supply.</li>
+          <li>Implemented UART, RS-485 and Modbus for smart circuit-breaker applications, and MQTT between ESP32 devices.</li>
+          <li>Designed a PV/battery supply for a 3.3 V embedded load.</li>
+        </ul>
+      </article>
+      <article class="job rv" data-i="j3">
+        <h3>Research Assistant, Smart Meter Development</h3><span class="dt">Dec 2025 – May 2026</span>
+        <span class="org">CHINT Ajlan × PSAU · Part-time</span>
+        <ul>
+          <li>Helped build and deploy 25 DAQ nodes for residential energy monitoring and configured the main meter in LabVIEW.</li>
+          <li>Integrated ESP32s with CHINT smart breakers over Modbus RTU and automated collection into a 1 Hz appliance dataset.</li>
+        </ul>
+      </article>
+      <article class="job rv" data-i="j4">
+        <h3>B.Sc. Electrical Engineering</h3><span class="dt">2022 – Jan 2027</span>
+        <span class="org">Prince Sattam bin Abdulaziz University</span>
+        <ul>
+          <li>GPA 4.46 / 5. Broad coursework: power and energy systems, embedded systems, communications, computer networks, wireless and antennas.</li>
+          <li>Capstone: standalone PV-battery microgrid, sizing and simulation.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="head rv"><span class="kick" data-i="k3">Toolbox</span><h2 data-i="h2s">Skills</h2></div>
+    <div class="sk">
+      <div class="skc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><h3 data-i="sk1h">Power &amp; energy</h3><ul data-i="sk1u"><li>PV-battery sizing</li><li>Microgrids</li><li>HOMER Pro</li><li>MATLAB/Simulink</li><li>Single-line diagrams</li><li>AutoCAD</li><li>QElectroTech</li></ul></div>
+      <div class="skc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></i><h3 data-i="sk2h">Embedded &amp; PCB</h3><ul><li>ESP32</li><li>ESP-IDF</li><li>FreeRTOS</li><li>C</li><li>KiCad</li><li data-i="alt">Altium (basics)</li><li>Proteus</li><li>PIC · Arduino</li></ul></div>
+      <div class="skc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 9a15 15 0 0 1 21 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></i><h3 data-i="sk3h">Communications &amp; RF</h3><ul data-i="sk3u"><li>Computer networks</li><li>Wireless communication</li><li>Antennas &amp; EM waves</li><li>CST Studio</li><li>Modbus RTU</li><li>RS-485</li><li>UART</li><li>MQTT</li></ul></div>
+      <div class="skc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></i><h3 data-i="sk4h">Data &amp; digital twins</h3><ul data-i="sk4u"><li>Python</li><li>Node-RED</li><li>Home Assistant</li><li>LabVIEW</li><li>Blender 3D</li><li>ESPHome</li><li>Raspberry Pi</li><li>Babylon.js</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="honours">
+  <div class="wrap">
+    <div class="head rv"><span class="kick" data-i="k4">Recognition and learning</span><h2 data-i="h2h">Honours &amp; certificates</h2></div>
+    <div class="hon">
+      <div class="hc gold rv" data-i="hg"><span class="y">2025 · Award</span><h3>3rd Place, Sustainability Competition</h3><p>Prince Sattam bin Abdulaziz University</p></div>
+      <div class="hc rv"><span class="y">2025</span><h3>Digital Twins in Industry 4.0</h3><p>IndustryX.ai, Udemy</p></div>
+      <div class="hc rv"><span class="y">2024</span><h3>Google Project Management</h3><p>Google, Coursera</p></div>
+      <div class="hc rv"><span class="y">2021</span><h3>CS50: Introduction to Computer Science</h3><p>Harvard University, edX Verified</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact rv">
+      <div>
+        <h2 data-i="h2c">Hiring for power, embedded or IoT work?</h2>
+        <p data-i="pc">Looking for an electrical engineering role in power and energy, testing and commissioning, embedded systems and IoT, or telecom and networks. Open to relocation.</p>
+      </div>
+      <div class="cl">
+        <a class="ci" href="mailto:jehad6361@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg></i><span><small data-i="ce">Email</small><b dir="ltr">jehad6361@gmail.com</b></span><button type="button" id="copy">Copy</button></a>
+        <a class="ci" href="tel:+966591981057"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span><small data-i="cp">Phone</small><b dir="ltr">+966 59 198 1057</b></span></a>
+        <a class="ci" href="https://www.linkedin.com/in/jehad-b-9b223021b" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z"/></svg></i><span><small>LinkedIn</small><b>linkedin.com/in/jehad-b-9b223021b</b></span></a>
+        <a class="ci" href="https://github.com/JehadMajed" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></i><span><small>GitHub</small><b>github.com/JehadMajed</b></span></a>
+        <a class="ci" href="assets/Jehad_Majed_CV.pdf" download><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></i><span><small data-i="ccv">CV</small><b data-i="ccvb">Download PDF</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span data-i="f1">© 2026 Jehad Majed</span><span data-i="f2">Microgrid figures are HOMER Pro simulation outputs from the capstone.</span></div></footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- projects ---------- */
+const P = [
+  {short:'Smart meter', label:'Energy · Research', title:'Smart-meter data acquisition', when:'Research assistant, CHINT Ajlan × PSAU · Dec 2025 to May 2026',
+   imgs:[['daq_1.webp','Appliance test wall: every outlet runs through its own monitored breaker',1],
+         ['daq_node.webp','A DAQ node installed in the lab: CHINT NB2LE smart breaker with the ESP32-S3 and RS-485 module behind it'],
+         ['daq_box.webp','Inside a multi-mode node: smart breaker, AC/DC converter and the relay module that presses the mode buttons'],
+         ['daq_pathb.webp','Block diagram, multi-mode path: the breaker measures and switches, the ESP32 talks Modbus RTU and drives the relays'],
+         ['daq_nodered.webp','Node-RED schedule for the oven: each program switches the relays, so every data segment is labelled with its mode']],
+   prob:'A CHINT smart-meter study on load disaggregation (NILM), forecasting and theft detection needed real per-appliance data, collected with nobody on site.',
+   text:'One of two research assistants. I built the measurement chain: ESP32 nodes polling CHINT motorised smart breakers over Modbus RTU, Node-RED and Home Assistant on an Orange Pi, Python extraction, and the main meter set up in LabVIEW.',
+   kv:[['25','DAQ nodes'],['1 Hz','Appliance dataset'],['Modbus RTU','Breaker link'],['LabVIEW','Main meter']],
+   pts:['Two node types: binary appliances on the breaker alone; multi-mode appliances (oven, dishwasher, washing machines) add a 24 V relay module that selects the mode.','Node-RED runs every appliance on a schedule (60 s tick, unlock, then close), and a guard check corrects the relays if they drift from the expected program.'],
+   out:'25 DAQ nodes deployed, producing a 1 Hz dataset of appliance power signatures with fully automated collection.'},
+  {short:'Microgrid', label:'Energy · Capstone to live HIL', title:'PSAU off-grid PV-battery microgrid', when:'PSAU · Sep 2025 to Nov 2026 · design, simulation, live lab model',
+   imgs:[['mg_sld.webp','Single-line diagram PSAU-MG-SLD-01 (24 V, Rev 03): PV array, MPPT, Lynx BMS and distributor, MultiPlus-II and the DB1 board with six loads'],
+         ['capstone_4.webp','HOMER Pro system architecture and AC/DC schematic'],
+         ['capstone_2.webp','Battery state of charge over a year: summer nights run lowest, when cooling load peaks'],
+         ['capstone_3.webp','HOMER electrical summary: production, consumption and zero unmet load'],
+         ['hil_model.webp','Live HIL model: lab master (PV emulator and Sonnen), Stateflow EMS, real loads, battery and inverter'],
+         ['hil_loads.webp','Loads: EMS breaker commands, six real devices over HiveMQ, and the power each breaker asks for'],
+         ['hil_battery.webp','Battery and inverter: MPPT and inverter limits, power balance, and the real Sonnen share'],
+         ['hil_master.webp','Lab master: PV from the real emulator and the real Sonnen battery, holding the last value if data goes stale']],
+   text:'Sized in HOMER Pro, drawn as a full single-line diagram, modelled in MATLAB/Simulink, bench-tested at reduced scale, then run live against the lab’s PV emulator, Sonnen battery and real loads.',
+   kv:[['1.48 kWp','PV, 4 × 370 Wp'],['25.6 V · 200 Ah','LiFePO4 bank'],['2.4 kW','MultiPlus-II inverter'],['0 kWh','Unmet load / yr']],
+   prob:'Supply about ten household loads fully off-grid, all year, and prove the design on real lab hardware.',
+   out:'Zero unmet load across the simulated year, and a Stateflow EMS running in real time on lab hardware, shedding six real loads through smart breakers.',
+   steps:[['Size','HOMER Pro on the load data: AC bus 2.70 kWh/day (1.73 kW peak) and DC bus 0.46 kWh/day, zero unmet load all year.'],
+          ['Draw','Single-line diagram with protection and cable sizes: DC switches, MEGA fuses, NH00 fuse disconnector, SPDs, RCBO and MCBs for six loads.'],
+          ['Simulate','MATLAB/Simulink model, then a reduced-scale bench test with real loads, a PV emulator, a real battery and inverter.'],
+          ['Run live','Hardware-in-the-loop in real time: PV emulator, real Sonnen battery and six loads over MQTT, with a Stateflow EMS that sheds loads through the smart breakers.']],
+   bal:true},
+  {short:'ESP32 board', label:'Embedded · CHINT', title:'ESP32 controller board for smart breakers', when:'R&D training, CHINT Ajlan & Brothers · Jun to Aug 2026',
+   imgs:[['board_layout.webp','Board layout in KiCad: the layer list shows the two inner copper layers'],['chint_certificate.webp','End of the R&D training at CHINT Ajlan & Bros',1]],
+   prob:'CHINT smart circuit breakers talk Modbus over RS-485. They needed a compact controller to read and command them and pass the data on over MQTT.',
+   text:'I drew the schematic, laid out the 4-layer board in KiCad and wrote the communication firmware in ESP-IDF on FreeRTOS.',
+   kv:[['4 layers','Copper'],['RS-485','Modbus field bus'],['3.3 V','Regulated supply'],['ESP-IDF','FreeRTOS firmware']],
+   pts:['Layout decisions: ESP32 antenna kept clear of copper, OLED display, USB-to-UART, Boot and Reset.','A PV/battery supply for a 3.3 V load, choosing between an LDO and buck or buck-boost modules.'],
+   out:'Layout completed; UART, RS-485/Modbus and ESP32-to-ESP32 MQTT links implemented and tested.'},
+  {short:'Lamps twin', label:'Digital twin · PSAU', title:'Digital twin of a 40-lamp LED panel', when:'PSAU, supervised by Dr. Malek Alduhaimi · built Jan to Jul 2025 · logging live since Jul 2026',
+   imgs:[['lamps_1.webp','The real panel: 40 × 11 W LED lamps on a CHINT NB2 smart breaker',1],
+         ['lamps_2.webp','The twin: Blender 3D model with live voltage and remote open/close over TLS 1.3'],
+         ['lamps_sim.webp','Simulation: lamp-by-lamp ageing, six stress scenarios and live fault injection'],
+         ['lamps_field.webp','Field record, Jul to Dec 2026: running versus zero-current hours for every day']],
+   prob:'Know how a real LED lighting panel runs and ages: monitor and switch it remotely, keep months of real data, and predict when its lamps will fail.',
+   text:'A CHINT NB2 smart breaker measures the panel, through ESPHome and Home Assistant, live over HiveMQ Cloud every second. The browser shows a Blender model of the real frame that switches the real panel, and a physics model (Arrhenius ageing, thermal and power quality) calibrated to the measured values and the Philips lamp datasheet.',
+   kv:[['12.5 M','Readings logged'],['151 days','Field record'],['450 kWh','Energy measured'],['6','Ageing scenarios']],
+   steps:[['Measure','Operating point: 402 W at 229.7 V and 2.93 A, power factor 0.597, current THD 132 % from the non-PFC LED drivers.'],
+          ['Record','Five months of field data, Jul to Dec 2026: 12.5 million readings over 151 of 158 days, 1,199 running hours and 450 kWh.'],
+          ['Simulate','Six stress scenarios (heat, dust, overvoltage, grid sag, end of life) and live fault injection, lamp by lamp.'],
+          ['Forecast','Maintenance forecast to the L70 point (12,000 h) and energy cost on the SEC tariff.']],
+   out:'A live twin: real-time monitoring and control, five months of verified field data, and a lamp-by-lamp failure forecast.'},
+  {short:'Antenna', label:'RF · Course project', title:'Early brain-tumour detection with EM waves', when:'Electromagnetics II course project, PSAU · Fall 2024',
+   imgs:[['ant_cst.webp','CST Studio model: the patch antenna beside the layered spherical head phantom'],['ant_s11.webp','S11 with no tumour and with 2.5, 5 and 10 mm tumours: the dip near 8.4 GHz deepens as the tumour grows']],
+   prob:'Can a simple antenna reveal a brain tumour from how the head reflects microwaves?',
+   text:'A three-person project in CST Studio: a microstrip patch antenna (7.3 GHz resonance, 6 to 9 GHz sweep) beside a seven-layer head phantom, with and without tumours.',
+   kv:[['7.3 GHz','Antenna resonance'],['6–9 GHz','Frequency sweep'],['7 layers','Head phantom'],['2.5–10 mm','Tumour sizes']],
+   pts:['Moved the antenna and changed its distance from the head to find where the tumour shows most clearly.'],
+   out:'In simulation, the S11 dip near 8.4 GHz deepens as the tumour grows from 2.5 to 10 mm: a basis for estimating tumour size.'},
+  {short:'Line twin', label:'Digital twin · TJL', title:'Production-line digital twin', when:'R&D training, TJL · Jul to Sep 2026',
+   imgs:[['dt_conveyor.webp','The twin in the browser: 3D model beside the live camera feed, with motor commands, an RPM setpoint and an emergency stop']],
+   text:'From a factory concept I modelled in Blender, I built one line as a 70 cm miniature conveyor and its digital twin: a Babylon.js web dashboard that moves with the real belt, beside a WebRTC camera feed.',
+   kv:[['< 3 s','Twin latency'],['70 cm','Miniature line'],['MQTT','HiveMQ + EMQX fallback'],['Raspberry Pi','Edge bridge']],
+   prob:'Mirror a physical production line live, so it can be monitored, controlled and simulated remotely and safely.',
+   out:'The twin follows the real belt in under 3 seconds, beside a live camera feed, with an emergency stop.',
+   pts:['Temperature, speed and proximity sensors, a camera and a smart meter on the Pi; the control system simulated in Proteus.','Reliable, safe control: command confirmation, heartbeats with a firmware deadman, an emergency stop, and a passphrase before the NB2 breaker can be switched off.']}
+];
+
+
+/* Arabic text for each project, same order as P */
+const PA = [
+  {short:'العداد الذكي', label:'طاقة · بحث', title:'منظومة جمع بيانات العداد الذكي', when:'مساعد باحث، CHINT Ajlan × جامعة الأمير سطام · ديسمبر 2025 إلى مايو 2026',
+   caps:['جدار اختبار الأجهزة: كل مقبس يمر عبر قاطع مراقَب خاص به',
+         'عقدة DAQ مركّبة في المختبر: قاطع CHINT NB2LE الذكي وخلفه ESP32-S3 ووحدة RS-485',
+         'داخل عقدة متعددة الأوضاع: القاطع الذكي ومحوّل AC/DC ووحدة المرحلات التي تضغط أزرار الأوضاع',
+         'المخطط الصندوقي للمسار متعدد الأوضاع: القاطع يقيس ويفصل، وESP32 يتواصل بـ Modbus RTU ويتحكم في المرحلات',
+         'جدولة Node-RED للفرن: كل برنامج يبدّل المرحلات، فيُوسَم كل جزء من البيانات بوضعه'],
+   prob:'احتاجت دراسة عداد ذكي لدى CHINT في تفكيك الأحمال (NILM) والتنبؤ بالاستهلاك وكشف السرقة إلى بيانات حقيقية لكل جهاز، تُجمع دون وجود أحد في الموقع.',
+   text:'كنت واحداً من مساعدَي باحث، وبنيت سلسلة القياس: عقد ESP32 تقرأ قواطع CHINT الذكية ذات المحرك عبر Modbus RTU، وNode-RED وHome Assistant على Orange Pi، واستخراج البيانات بلغة Python، وضبط العداد الرئيسي في LabVIEW.',
+   kv:[['25','عقدة DAQ'],['1 Hz','بيانات الأجهزة'],['Modbus RTU','ربط القواطع'],['LabVIEW','العداد الرئيسي']],
+   pts:['نوعان من العقد: أجهزة بوضع واحد على القاطع وحده، وأجهزة متعددة الأوضاع (الفرن وغسالة الصحون والغسالات) تضاف لها وحدة مرحلات 24 V لاختيار الوضع.','يشغّل Node-RED كل جهاز وفق جدول (نبضة كل 60 ثانية، ثم فتح القفل، ثم الإغلاق)، وفحص حماية يصحح المرحلات إذا انحرفت عن البرنامج المتوقع.'],
+   out:'تركيب 25 عقدة DAQ تنتج مجموعة بيانات لبصمات قدرة الأجهزة بتردد 1 Hz، بجمع آلي بالكامل.'},
+  {short:'الشبكة المصغّرة', label:'طاقة · من مشروع التخرج إلى التشغيل الحي', title:'شبكة مصغّرة مستقلة بالطاقة الشمسية والبطاريات', when:'جامعة الأمير سطام · سبتمبر 2025 إلى نوفمبر 2026 · تصميم ومحاكاة ونموذج حي في المختبر',
+   caps:['المخطط أحادي الخط PSAU-MG-SLD-01 ‏(24 V، المراجعة 03): الألواح، ومنظم MPPT، ونظام Lynx BMS والموزّع، والعاكس MultiPlus-II، ولوحة التوزيع DB1 بستة أحمال',
+         'بنية النظام والمخطط AC/DC في HOMER Pro',
+         'حالة شحن البطارية خلال سنة: أدناها في ليالي الصيف حين تبلغ أحمال التبريد ذروتها',
+         'الملخص الكهربائي في HOMER: الإنتاج والاستهلاك وصفر حمل غير مُلبّى',
+         'النموذج الحي: وحدة المختبر (محاكي الألواح وبطارية Sonnen)، ونظام إدارة الطاقة بـ Stateflow، والأحمال الحقيقية، والبطارية والعاكس',
+         'الأحمال: أوامر القواطع من نظام الإدارة، وستة أجهزة حقيقية عبر HiveMQ، والقدرة المطلوبة لكل قاطع',
+         'البطارية والعاكس: حدود MPPT والعاكس، وموازنة القدرة، وحصة بطارية Sonnen الحقيقية',
+         'وحدة المختبر: قدرة الألواح من المحاكي الحقيقي وبطارية Sonnen، مع الاحتفاظ بآخر قيمة إذا توقفت البيانات'],
+   text:'تحجيم في HOMER Pro، ثم مخطط أحادي الخط كامل، ونموذج في MATLAB/Simulink، واختبار مصغّر على طاولة المختبر، ثم تشغيل حي مع محاكي الألواح وبطارية Sonnen والأحمال الحقيقية في المختبر.',
+   kv:[['1.48 kWp','ألواح، 4 × 370 Wp'],['25.6 V · 200 Ah','بنك ليثيوم LiFePO4'],['2.4 kW','عاكس MultiPlus-II'],['0 kWh','حمل غير مُلبّى / سنة']],
+   prob:'تغذية نحو عشرة أحمال منزلية دون شبكة طوال السنة، وإثبات التصميم على عتاد حقيقي في المختبر.',
+   out:'صفر حمل غير مُلبّى على مدار السنة في المحاكاة، ونظام إدارة طاقة بـ Stateflow يعمل بالزمن الحقيقي على عتاد المختبر ويفصل ستة أحمال حقيقية عبر القواطع الذكية.',
+   steps:[['التحجيم','HOMER Pro على بيانات الأحمال: ناقل AC بـ 2.70 kWh يومياً (ذروة 1.73 kW) وناقل DC بـ 0.46 kWh يومياً، وصفر حمل غير مُلبّى طوال السنة.'],
+          ['الرسم','مخطط أحادي الخط بالحمايات ومقاطع الكابلات: مفاتيح DC، وفيوزات MEGA، وفاصل فيوز NH00، ومانعات الصواعق، وRCBO وقواطع MCB لستة أحمال.'],
+          ['المحاكاة','نموذج MATLAB/Simulink، ثم اختبار مصغّر على طاولة المختبر بأحمال حقيقية ومحاكي ألواح وبطارية وعاكس حقيقيين.'],
+          ['التشغيل الحي','العتاد في الحلقة بالزمن الحقيقي: محاكي الألواح، وبطارية Sonnen حقيقية، وستة أحمال عبر MQTT، مع نظام إدارة طاقة بـ Stateflow يفصل الأحمال عبر القواطع الذكية.']]},
+  {short:'لوحة ESP32', label:'أنظمة مدمجة · CHINT', title:'لوحة تحكم ESP32 للقواطع الذكية', when:'بحث وتطوير، CHINT Ajlan & Brothers · يونيو إلى أغسطس 2026',
+   caps:['تصميم اللوحة في KiCad: قائمة الطبقات تُظهر طبقتي النحاس الداخليتين','ختام فترة البحث والتطوير في CHINT Ajlan & Bros'],
+   prob:'تتواصل قواطع CHINT الذكية بـ Modbus عبر RS-485، واحتاجت متحكماً صغيراً يقرؤها ويرسل لها الأوامر وينقل بياناتها عبر MQTT.',
+   text:'رسمت المخطط، وصممت اللوحة بأربع طبقات في KiCad، وكتبت برمجيات الاتصال بـ ESP-IDF على FreeRTOS.',
+   kv:[['4 طبقات','نحاس'],['RS-485','ناقل Modbus'],['3.3 V','مصدر منظّم'],['ESP-IDF','برمجيات FreeRTOS']],
+   pts:['قرارات التصميم: إبعاد هوائي ESP32 عن النحاس، وشاشة OLED، ومحوّل USB إلى UART، وزرّا Boot وReset.','مصدر شمسي بالبطارية لحمل 3.3 V، مع المفاضلة بين منظم LDO ومحولات buck وbuck-boost.'],
+   out:'اكتمل تصميم اللوحة، ونُفّذت روابط UART وRS-485/Modbus واتصال MQTT بين أجهزة ESP32 واختُبرت.'},
+  {short:'توأم المصابيح', label:'توأم رقمي · الجامعة', title:'توأم رقمي للوحة 40 مصباح LED', when:'جامعة الأمير سطام، بإشراف د. مالك الدهيمي · بُني من يناير إلى يوليو 2025 · يسجّل حياً منذ يوليو 2026',
+   caps:['اللوحة الحقيقية: 40 مصباح LED بقدرة 11 W على قاطع CHINT NB2 الذكي',
+         'التوأم: نموذج Blender ثلاثي الأبعاد بجهد لحظي وفتح وإغلاق عن بُعد عبر TLS 1.3',
+         'المحاكاة: تقادم كل مصباح على حدة، وستة سيناريوهات إجهاد، وحقن أعطال حي',
+         'السجل الميداني من يوليو إلى ديسمبر 2026: ساعات التشغيل مقابل ساعات انعدام التيار لكل يوم'],
+   prob:'معرفة كيف تعمل لوحة إنارة LED حقيقية وكيف تتقادم: مراقبتها وتشغيلها عن بُعد، وحفظ أشهر من البيانات الحقيقية، والتنبؤ بموعد تعطل مصابيحها.',
+   text:'قاطع CHINT NB2 الذكي يقيس اللوحة، عبر ESPHome وHome Assistant، حياً عبر HiveMQ Cloud كل ثانية. ويعرض المتصفح نموذج Blender للهيكل الحقيقي يشغّل اللوحة الحقيقية، ونموذجاً فيزيائياً (تقادم Arrhenius والحرارة وجودة القدرة) معايَراً على القيم المقاسة وكتيّب مصابيح Philips.',
+   kv:[['12.5 M','قراءة مسجّلة'],['151 يوماً','سجل ميداني'],['450 kWh','طاقة مقاسة'],['6','سيناريوهات تقادم']],
+   steps:[['القياس','نقطة التشغيل: 402 W عند 229.7 V و2.93 A، ومعامل قدرة 0.597، وتشوه توافقي للتيار 132 % من مشغّلات LED دون تصحيح معامل القدرة.'],
+          ['التسجيل','خمسة أشهر من البيانات الميدانية، من يوليو إلى ديسمبر 2026: 12.5 مليون قراءة خلال 151 من 158 يوماً، و1,199 ساعة تشغيل، و450 kWh.'],
+          ['المحاكاة','ستة سيناريوهات إجهاد (الحرارة، والغبار، وارتفاع الجهد، وانخفاضه، ونهاية العمر) وحقن أعطال حي لكل مصباح.'],
+          ['التنبؤ','توقع الصيانة حتى نقطة L70 ‏(12,000 ساعة)، وتكلفة الطاقة بتعرفة الشركة السعودية للكهرباء.']],
+   out:'توأم حي: مراقبة وتحكم لحظي، وخمسة أشهر من بيانات ميدانية موثّقة، وتنبؤ بأعطال كل مصباح.'},
+  {short:'الهوائي', label:'ترددات راديوية · مشروع مقرر', title:'الكشف المبكر عن أورام الدماغ بالموجات الكهرومغناطيسية', when:'مشروع مقرر الكهرومغناطيسية 2، جامعة الأمير سطام · خريف 2024',
+   caps:['نموذج CST Studio: الهوائي الشريحي بجانب نموذج الرأس الكروي متعدد الطبقات','معامل S11 بدون ورم ومع أورام بأحجام 2.5 و5 و10 مم: الانخفاض قرب 8.4 GHz يزداد عمقاً كلما كبر الورم'],
+   prob:'هل يستطيع هوائي بسيط كشف ورم في الدماغ من طريقة انعكاس الموجات الدقيقة عن الرأس؟',
+   text:'مشروع لفريق من ثلاثة في CST Studio: هوائي شريحي (رنين 7.3 GHz ومسح من 6 إلى 9 GHz) بجانب نموذج رأس من سبع طبقات، مع وجود الورم وبدونه.',
+   kv:[['7.3 GHz','رنين الهوائي'],['6–9 GHz','نطاق المسح'],['7 طبقات','نموذج الرأس'],['2.5–10 mm','أحجام الورم']],
+   pts:['تحريك الهوائي وتغيير بعده عن الرأس لإيجاد الوضع الذي يظهر فيه الورم بأوضح صورة.'],
+   out:'في المحاكاة، يزداد عمق انخفاض S11 قرب 8.4 GHz كلما كبر الورم من 2.5 إلى 10 مم، وهذا أساس لتقدير حجم الورم.'},
+  {short:'توأم خط الإنتاج', label:'توأم رقمي · TJL', title:'توأم رقمي لخط إنتاج', when:'بحث وتطوير، TJL · يوليو إلى سبتمبر 2026',
+   caps:['التوأم في المتصفح: النموذج ثلاثي الأبعاد بجانب بث الكاميرا الحي، مع أوامر المحرك وضبط السرعة وزر الإيقاف الطارئ'],
+   text:'انطلاقاً من تصور مصنع صممته في Blender، بنيت أحد خطوطه كسير ناقل مصغّر بطول 70 سم، وطورت توأمه الرقمي: لوحة ويب بـ Babylon.js تتحرك مع السير الحقيقي، بجانب بث كاميرا عبر WebRTC.',
+   kv:[['< 3 s','زمن استجابة التوأم'],['70 cm','خط مصغّر'],['MQTT','HiveMQ مع EMQX احتياطي'],['Raspberry Pi','جسر طرفي']],
+   prob:'عكس خط إنتاج حقيقي لحظياً، لمراقبته والتحكم فيه ومحاكاته عن بُعد بأمان.',
+   out:'يتبع التوأم السير الحقيقي خلال أقل من 3 ثوانٍ، بجانب بث كاميرا حي، مع زر إيقاف طارئ.',
+   pts:['حساسات حرارة وسرعة وقرب، وكاميرا، وعداد ذكي على الـ Pi، ومحاكاة نظام التحكم في Proteus.','تحكم موثوق وآمن: تأكيد الأوامر، ونبضات حياة مع حماية في البرنامج المدمج، وإيقاف طارئ، وكلمة مرور قبل فصل قاطع NB2.']}
+];
+
+/* flatten every photo into one sequence */
+const S = [];
+P.forEach((p, pi) => {
+  p.imgs.forEach((m, j) => S.push({pi, src:m[0], cap:m[1], ar:PA[pi].caps[j], cover:!!m[2]}));
+});
+
+const $ = id => document.getElementById(id);
+const tabs = $('tabs'), slides = $('slides'), thumbs = $('thumbs'), info = $('info'), bar = $('bar'), stage = $('stage');
+
+let L = 'en';
+const tx = (i, f) => L === 'ar' && PA[i][f] !== undefined ? PA[i][f] : P[i][f];
+const capOf = s => L === 'ar' && s.ar ? s.ar : s.cap;
+let TB = [];
+const renderTabs = () => {
+  tabs.innerHTML = P.map((p, i) => `<button type="button" class="tab" role="tab" data-p="${i}" aria-selected="false"><i>${i + 1}</i>${esc(tx(i, 'short'))}</button>`).join('');
+  TB = [...tabs.children];
+};
+slides.innerHTML = S.map(s => `<div class="sl"><div class="bg" style="background-image:url('assets/${s.src}')"></div><img class="${s.cover ? 'cv' : ''}" src="assets/${s.src}" alt="${esc(s.cap)}"></div>`).join('');
+const SL = [...slides.children];
+
+const balHTML = () => {
+  const prod = 2650, load = 1154, sur = 1367;
+  const n = L === 'ar' ? ['الإنتاج', 'استهلاك الأحمال', 'الفائض', 'الفواقد'] : ['Produced', 'Used by loads', 'Surplus', 'Losses'];
+  return '<div class="bal">' + [[n[0], prod], [n[1], load], [n[2], sur], [n[3], prod - load - sur]]
+    .map(r => `<div class="row"><span>${r[0]}</span><span class="tr"><i style="width:${(r[1] / prod * 100).toFixed(1)}%"></i></span><span class="num">${r[1].toLocaleString('en-US')} kWh</span></div>`).join('') + '</div>';
+};
+
+const SLUG = P.map(p => p.short.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+let cur = -1, curP = -1;
+const show = (k, user, force) => {
+  k = (k + S.length) % S.length;
+  if (k === cur && !force) return;
+  SL[cur]?.classList.remove('on');
+  cur = k; SL[k].classList.add('on');
+  const s = S[k], p = P[s.pi];
+  $('capt').textContent = capOf(s);
+  $('ctr').textContent = `${k + 1} / ${S.length}`;
+  if (s.pi !== curP || force) {
+    curP = s.pi;
+    TB.forEach((t, i) => t.setAttribute('aria-selected', i === curP));
+    TB[curP].scrollIntoView({block:'nearest', inline:'nearest', behavior: still ? 'auto' : 'smooth'});
+    $('badge').innerHTML = `<i>${curP + 1}/${P.length}</i>${esc(tx(curP, 'label'))}`;
+    const own = S.map((x, j) => [x, j]).filter(([x]) => x.pi === curP);
+    thumbs.innerHTML = own.map(([x, j]) => `<button type="button" class="th" data-k="${j}" aria-label="Show photo: ${esc(x.cap)}"><img src="assets/${x.src}" alt=""></button>`).join('');
+    info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+    const i = curP;
+    info.innerHTML = `<span class="cat">${esc(tx(i, 'label'))}</span><h3>${esc(tx(i, 'title'))}</h3><p class="when">${esc(tx(i, 'when'))}</p>${p.prob ? `<p class="pr"><b>${L === 'ar' ? 'المشكلة.' : 'Problem.'}</b> ${esc(tx(i, 'prob'))}</p>` : ''}<p>${esc(tx(i, 'text'))}</p>
+      <div class="kv">${tx(i, 'kv').map(v => `<div><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join('')}</div>
+      ${p.steps ? `<ol class="steps">${tx(i, 'steps').map((st, j) => `<li><i>${j + 1}</i><b>${esc(st[0])}</b><span>${esc(st[1])}</span></li>`).join('')}</ol>` : ''}
+      ${p.bal ? balHTML() : p.pts ? `<ul>${tx(i, 'pts').map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${p.link ? `<a class="lnk" href="${p.link}" target="_blank" rel="noopener">${L === 'ar' ? 'افتح المنصة الحية' : 'Open the live platform'} <span aria-hidden="true">↗</span></a>` : ''}
+      ${p.out ? `<p class="out"><b>${L === 'ar' ? 'النتيجة.' : 'Result.'}</b> ${esc(tx(i, 'out'))}</p>` : ''}`;
+  }
+  thumbs.querySelectorAll('.th').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+  t0 = performance.now();
+  if (user) { pause(true); try { history.replaceState(null, '', '#' + SLUG[curP]); } catch {} }
+};
+
+/* autoplay with progress */
+const DUR = 5200;
+let t0 = performance.now(), playing = !still, held = false, raf = 0;
+const icoPause = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const icoPlay = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const setBtn = () => { $('play').innerHTML = playing ? icoPause : icoPlay; $('play').setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); };
+const pause = v => { playing = !v; setBtn(); if (playing) t0 = performance.now(); bar.style.transform = 'scaleX(0)'; };
+let visible = true, elapsed = 0;
+const loop = now => {
+  if (playing && !held && visible) {
+    const k = Math.min(1, (now - t0) / DUR);
+    bar.style.transform = `scaleX(${k})`;
+    if (k >= 1) show(cur + 1);
+  } else t0 = now - (parseFloat(bar.style.transform.replace(/[^\d.]/g, '')) || 0) * DUR;
+  raf = requestAnimationFrame(loop);
+};
+setBtn();
+raf = requestAnimationFrame(loop);
+
+$('prev').onclick = () => show(cur - 1, true);
+$('next').onclick = () => show(cur + 1, true);
+$('play').onclick = () => pause(playing);
+thumbs.addEventListener('click', e => { const b = e.target.closest('.th'); if (b) show(+b.dataset.k, true); });
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) show(S.findIndex(s => s.pi === +b.dataset.p), true); });
+stage.addEventListener('pointerenter', () => held = true);
+stage.addEventListener('pointerleave', () => held = false);
+stage.addEventListener('keydown', e => { const d = L === 'ar' ? -1 : 1; if (e.key === 'ArrowRight') show(cur + d, true); if (e.key === 'ArrowLeft') show(cur - d, true); if (e.key === ' ') { e.preventDefault(); pause(playing); } });
+let sx = null;
+stage.addEventListener('pointerdown', e => { if (!e.target.closest('button')) sx = e.clientX; });
+stage.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1) * (L === 'ar' ? -1 : 1), true); });
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {threshold: .3}).observe(stage);
+
+/* ---------- hero current ---------- */
+const cv = $('cur'), cx = cv.getContext('2d');
+const curves = [0, 1, 2, 3, 4, 5].map(i => { const y = .62 + i * .065; return [[0, y], [.24, y - .16], [.46, y + .2], [.62, y - .02], [.8, y - .2], [.92, y - .08], [1, y - .1]]; });
+const bez = (p0, p1, p2, p3, t) => { const u = 1 - t; return [u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]; };
+const at = (c, t) => { const seg = t < .5 ? 0 : 1, lt = seg ? (t - .5) * 2 : t * 2; const o = seg * 3; return bez(c[o], c[o + 1], c[o + 2], c[o + 3], lt); };
+let W = 0, H = 0, dpr = 1;
+const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+/* drawn once: static lines, no moving particles, so the text stays easy to read */
+const frame = () => {
+  cx.clearRect(0, 0, W, H);
+  cx.lineWidth = 1;
+  curves.forEach((c, i) => {
+    cx.beginPath(); cx.strokeStyle = `rgba(127,224,194,${.07 + i * .012})`;
+    for (let s = 0; s <= 60; s++) { const p = at(c, s / 60); s ? cx.lineTo(p[0] * W, p[1] * H) : cx.moveTo(p[0] * W, p[1] * H); }
+    cx.stroke();
+  });
+};
+new ResizeObserver(() => { size(); frame(); }).observe(cv);
+size(); frame();
+
+/* portrait tilt + magnetic buttons */
+const me = $('me'), hero = document.querySelector('.hero');
+if (!still && matchMedia('(pointer:fine)').matches) {
+  hero.addEventListener('pointermove', e => {
+    const r = me.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+    me.style.setProperty('--ry', (dx * 16).toFixed(2) + 'deg'); me.style.setProperty('--rx', (-dy * 12).toFixed(2) + 'deg');
+  });
+  hero.addEventListener('pointerleave', () => { me.style.setProperty('--ry', '0deg'); me.style.setProperty('--rx', '0deg'); });
+  document.querySelectorAll('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener('pointerleave', () => b.style.transform = '');
+  });
+}
+
+/* subtitle (static: the reader sees every field at once) */
+const words = () => [L === 'ar' ? 'القوى والأنظمة المدمجة وإنترنت الأشياء والاتصالات' : 'power, embedded systems, IoT and communications'];
+const ty = $('typed');
+
+/* nav + scroll progress */
+const nav = $('nav'), prog = $('prog');
+const onScroll = () => { nav.classList.toggle('solid', scrollY > 40); const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; };
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+/* counters */
+const count = el => {
+  if (still) return;
+  const to = +el.dataset.to, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', s0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - s0) / 1400), e = 1 - (1 - k) ** 3; el.textContent = (to * e).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+
+/* reveal */
+const els = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); en.target.querySelectorAll('[data-to]').forEach(count); io.unobserve(en.target);
+  }), {threshold: .1, rootMargin: '0px 0px -30px 0px'});
+  els.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  const tl = $('tl');
+  const tio = new IntersectionObserver(es => { if (es[0].isIntersecting) { tl.classList.add('in'); tio.disconnect(); } }, {threshold: .2});
+  tio.observe(tl);
+} else els.forEach(el => el.classList.add('in'));
+
+/* copy email */
+$('copy').addEventListener('click', async e => {
+  e.preventDefault(); e.stopPropagation();
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('jehad6361@gmail.com'); b.textContent = L === 'ar' ? 'تم النسخ' : 'Copied'; } catch { b.textContent = L === 'ar' ? 'انسخه يدوياً' : 'Select it'; }
+  setTimeout(() => b.textContent = L === 'ar' ? 'نسخ' : 'Copy', 1800);
+});
+
+/* ---------- language switch ---------- */
+const AR = {
+  nm:'جهاد ماجد', n1:'الأعمال', n2:'الخبرات', n3:'المهارات', n4:'الشهادات', n5:'تواصل معي',
+  hi:'متاح لفرص هندسية', h1:'<span>جهاد</span> <span>ماجد</span>', ty:'مهندس كهربائي:',
+  lede:'أصمم الأنظمة الكهربائية وأبنيها من البداية إلى النهاية: الحسابات والمخططات أحادية الخط، ثم اللوحات الإلكترونية والبرمجيات المدمجة، ثم البيانات الحية والتوائم الرقمية فوقها. خبرة بحث وتطوير لدى CHINT Ajlan وTJL، ومساعد باحث في شبكة عدادات ذكية من 25 عقدة.',
+  b1:'شاهد أعمالي', bcv:'تحميل السيرة الذاتية', ccv:'السيرة الذاتية', ccvb:'تحميل PDF', c1:'بكالوريوس هندسة كهربائية', c2:'بحث وتطوير صناعي', c3:'جائزة الاستدامة', c3s:'جامعة الأمير سطام، 2025',
+  s1:'عقدة DAQ لأبحاث العداد الذكي', s2:'بيانات الأجهزة، تُسجَّل آلياً', s3:'أو أقل: من الخط الحقيقي إلى توأمه الرقمي', s4:'قراءة حقيقية سجّلها توأم المصابيح',
+  k1:'أعمال مختارة', h2w:'ستة مشاريع، لكل منها نتيجة', pw:'كل مشروع يعرض المشكلة، وما بنيته وبأي أدوات، وما حققه.',
+  k2:'أين عملت', h2e:'الخبرات',
+  j1:'<h3>متدرب بحث وتطوير، التوأم الرقمي</h3><span class="dt">يوليو – سبتمبر 2026</span><span class="org">TJL · عن بُعد</span><ul><li>بنيت خط إنتاج مصغّراً بطول 70 سم انطلاقاً من تصور مصنع صُمم في Blender.</li><li>طورت توأمه الرقمي الذي يعكس حالة الخط خلال أقل من 3 ثوانٍ للمراقبة والتحكم والمحاكاة.</li><li>ربطت حساسات الحرارة والسرعة والقرب وكاميرا وعداداً ذكياً عبر Raspberry Pi باستخدام MQTT.</li></ul>',
+  j2:'<h3>متدرب بحث وتطوير، منتجات الجهد المنخفض</h3><span class="dt">يونيو – أغسطس 2026</span><span class="org">CHINT Ajlan &amp; Brothers Electrical Co.</span><ul><li>صممت ورسمت لوحة تحكم ESP32 من 4 طبقات بواجهة RS-485 (Modbus) وشاشة OLED ومحوّل USB إلى UART ومصدر منظّم 3.3 V.</li><li>نفذت UART وRS-485 وModbus لتطبيقات القواطع الذكية، واتصال MQTT بين أجهزة ESP32.</li><li>صممت مصدر تغذية شمسياً بالبطارية لحمل مدمج يعمل على 3.3 V.</li></ul>',
+  j3:'<h3>مساعد باحث، تطوير العداد الذكي</h3><span class="dt">ديسمبر 2025 – مايو 2026</span><span class="org">CHINT Ajlan × PSAU · دوام جزئي</span><ul><li>شاركت في بناء وتركيب 25 عقدة DAQ لمراقبة الطاقة في المنازل، وضبطت العداد الرئيسي في LabVIEW.</li><li>ربطت لوحات ESP32 بقواطع CHINT الذكية عبر Modbus RTU، وأتمتت جمع البيانات في مجموعة بيانات للأجهزة بتردد 1 Hz.</li></ul>',
+  j4:'<h3>بكالوريوس الهندسة الكهربائية</h3><span class="dt">2022 – يناير 2027</span><span class="org">جامعة الأمير سطام بن عبدالعزيز</span><ul><li>المعدل 4.46 من 5. مواد شاملة: أنظمة القوى والطاقة، الأنظمة المدمجة، الاتصالات، شبكات الحاسب، الاتصالات اللاسلكية والهوائيات.</li><li>مشروع التخرج: شبكة مصغّرة مستقلة بالطاقة الشمسية والبطاريات، تحجيم ومحاكاة.</li></ul>',
+  k3:'الأدوات', h2s:'المهارات',
+  sk1h:'القوى والطاقة', sk1u:'<li>تحجيم الأنظمة الشمسية والبطاريات</li><li>الشبكات المصغّرة</li><li>HOMER Pro</li><li>MATLAB/Simulink</li><li>المخططات أحادية الخط</li><li>AutoCAD</li><li>QElectroTech</li>',
+  sk2h:'الأنظمة المدمجة واللوحات', alt:'Altium (أساسيات)', sk3h:'الاتصالات والترددات الراديوية', sk3u:'<li>شبكات الحاسب</li><li>الاتصالات اللاسلكية</li><li>الهوائيات والموجات الكهرومغناطيسية</li><li>CST Studio</li><li>Modbus RTU</li><li>RS-485</li><li>UART</li><li>MQTT</li>',
+  sk4h:'البيانات والتوائم الرقمية', sk4u:'<li>Python</li><li>Node-RED</li><li>Home Assistant</li><li>LabVIEW</li><li>Blender 3D</li><li>ESPHome</li><li>Raspberry Pi</li><li>Babylon.js</li>',
+  k4:'تقدير وتعلّم', h2h:'الجوائز والشهادات',
+  hg:'<span class="y">2025 · جائزة</span><h3>المركز الثالث، مسابقة الاستدامة</h3><p>جامعة الأمير سطام بن عبدالعزيز</p>',
+  h2c:'تبحث عن مهندس للقوى أو الأنظمة المدمجة أو إنترنت الأشياء؟', pc:'أبحث عن دور في الهندسة الكهربائية: القوى والطاقة، أو الاختبار والتشغيل، أو الأنظمة المدمجة وإنترنت الأشياء، أو الاتصالات والشبكات. مستعد للانتقال.',
+  ce:'البريد الإلكتروني', cp:'الجوال', f1:'© 2026 جهاد ماجد', f2:'أرقام الشبكة المصغّرة مخرجات محاكاة HOMER Pro من مشروع التخرج.'
+};
+const I = [...document.querySelectorAll('[data-i]')], EN = {};
+I.forEach(el => EN[el.dataset.i] = el.innerHTML);
+const setLang = l => {
+  L = l; const ar = l === 'ar', h = document.documentElement;
+  h.lang = l; h.dir = ar ? 'rtl' : 'ltr';
+  I.forEach(el => { const k = el.dataset.i; el.innerHTML = ar ? (AR[k] ?? EN[k]) : EN[k]; });
+  const lb = $('lang'); lb.textContent = ar ? 'EN' : 'عربي'; lb.lang = ar ? 'en' : 'ar';
+  lb.setAttribute('aria-label', ar ? 'View the page in English' : 'عرض الصفحة بالعربية');
+  $('copy').textContent = ar ? 'نسخ' : 'Copy';
+  SL.forEach((el, j) => { const im = el.querySelector('img'); if (im) im.alt = capOf(S[j]); });
+  renderTabs(); show(cur < 0 ? 0 : cur, false, true);
+  ty.textContent = words()[0];
+  try { localStorage.setItem('lang', l); } catch {}
+};
+$('lang').onclick = () => setLang(L === 'ar' ? 'en' : 'ar');
+let start = 'en';
+try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'en'; } catch {}
+setLang(start === 'ar' ? 'ar' : 'en');
+const deep = SLUG.indexOf(location.hash.slice(1));
+if (deep >= 0) { show(S.findIndex(x => x.pi === deep), true); $('work').scrollIntoView(); }
+}
+</script>
+</body>
+</html>
